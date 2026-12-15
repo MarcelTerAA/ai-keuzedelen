@@ -93,7 +93,7 @@ document.getElementById('wrap').innerHTML = `
 <tr><td>Doelgroep (dossier)</td><td>werkenden met weinig AI-ervaring, alle sectoren</td><td>werkenden niveau 3/4 met basiskennis generatieve AI</td></tr>
 <tr><td>Werkprocessen</td><td>W1 kiest AI-tool(s) · W2 zet AI-tools in</td><td>W1 stelt AI-oplossing samen · W2 evalueert en verbetert</td></tr>
 <tr><td>Fasen</td><td>${A.fases.map(f=>esc(f.naam)).join(' · ')}</td><td>${B.fases.map(f=>esc(f.naam)).join(' · ')}</td></tr>
-<tr><td>Beroepsproducten</td><td>BP1 Tooladvies (wk 8) · BP2 Praktijkopdracht (wk 16)</td><td>BP1 Samengestelde AI-oplossing (wk 11) · BP2 Evaluatie + advies (wk 16)</td></tr>
+<tr><td>Beroepsproducten</td><td>BP1 Tooladvies (wk 8) · BP2 Praktijkopdracht (wk 14)</td><td>BP1 Samengestelde AI-oplossing (wk 11) · BP2 Evaluatie + advies (wk 16)</td></tr>
 <tr><td>Volgorde</td><td colspan="2">Na elkaar: K1499 (bijv. semester 1), daarna K1515 (semester 2). Instromen in K1515 zonder K1499 kan na een intake (week 1 van K1515), eventueel met K1499 week 2, 3, 4 en 9 als voorbereidende stof.</td></tr></table></div>
 <p class="hint">Kanttekening bij het dossier van K1515: daar staat "wet- en regelgeving zoals de AIGP". AIGP is een certificering (IAPP, AI Governance Professional), geen wet. In het lesmateriaal is de EU AI Act de wettelijke basis en wordt AIGP uitgelegd als mogelijke vervolgcertificering.</p></section>
 
@@ -101,8 +101,8 @@ document.getElementById('wrap').innerHTML = `
 <div class="kaart"><h3 style="margin-top:0">Contactmoment (3 uur, vast ritme)</h3>
 <div class="tijdlijn"><div><b>0:00–0:20</b><span><b>AI-nieuws van de week</b>: deelnemers brengen om de beurt een actueel item in. Zo blijft het materiaal actueel.</span></div><div><b>0:20–1:20</b><span><b>Uitleg en live demo</b>: kern van de week, altijd met een demo in een AI-tool.</span></div><div><b>1:20–2:30</b><span><b>Werken met begeleiding</b>: oefening of beroepsproduct, de docent loopt rond en geeft feedback.</span></div><div><b>2:30–3:00</b><span><b>Discussie en reflectie</b>: de stelling van de week (deelnemers kiezen vooraf hun positie op de site).</span></div></div></div>
 <div class="tabelwrap"><table class="tabel"><tr><th></th><th>Contact</th><th>Zelfstandig op de site (leren + opdrachten)</th><th>Toetsing, buffer, BPV-afstemming</th><th>Totaal</th></tr>
-<tr><td>K1499</td><td>18 × 3 = 54 u</td><td>${uren(A)} u</td><td>${240-54-uren(A)} u</td><td>240 SBU</td></tr>
-<tr><td>K1515</td><td>18 × 3 = 54 u</td><td>${uren(B)} u</td><td>${240-54-uren(B)} u</td><td>240 SBU</td></tr></table></div>
+<tr><td>K1499</td><td>${A.weken.length} × 3 = ${3*A.weken.length} u</td><td>${uren(A)} u</td><td>${240-3*A.weken.length-uren(A)} u</td><td>240 SBU</td></tr>
+<tr><td>K1515</td><td>${B.weken.length} × 3 = ${3*B.weken.length} u</td><td>${uren(B)} u</td><td>${240-3*B.weken.length-uren(B)} u</td><td>240 SBU</td></tr></table></div>
 <p class="hint">De urentelling komt rechtstreeks uit de weekdata (data/k1499.js en data/k1515.js) en past zich aan als je daar uren wijzigt.</p></section>
 
 <section id="a"><h2>3. K1499 – contactmomenten per week</h2>${weken(A,'k1499.html')}</section>
@@ -114,7 +114,7 @@ document.getElementById('wrap').innerHTML = `
 <li>Scoor elk gedragscriterium op een schaal van <b>1 tot 4</b>: ${N.map((t,i)=>`<b>${i+1}</b> = ${t.toLowerCase()}`).join(', ')}. De <b>beoordelaarsonderlegger</b> (onder elk formulier) beschrijft per criterium wat bij elke score hoort en waar je het bewijs vindt.</li>
 <li>Per werkproces volgt een <b>cijfer</b>: <code>1 + 9 × (punten − aantal criteria) / (3 × aantal criteria)</code>. Alles op 3 geeft een 7,0, alles op 4 een 10, gemiddeld 2,5 geeft een 5,5. Op het scherm rekent het formulier automatisch; op papier gebruik je de omrekentabel.</li>
 <li>Een werkproces is <b>voldoende</b> bij een cijfer van 5,5 of hoger, als geen enkel criterium een 1 heeft en het <b>kritische criterium</b> (werken volgens (wettelijke) kaders) minimaal een 3 is.</li>
-<li>Het <b>criteriumgericht gesprek</b> (week 18) bevestigt of corrigeert de scores: pas een score aan als het gesprek laat zien dat het bewijs niet (of juist wel) van de deelnemer zelf is.</li></ol>
+<li>Het <b>criteriumgericht gesprek</b> (K1499 week 15, begint met een pitch van 5 minuten; K1515 week 18) bevestigt of corrigeert de scores: pas een score aan als het gesprek laat zien dat het bewijs niet (of juist wel) van de deelnemer zelf is.</li></ol>
 <p class="hint" style="margin:0"><i>Dit is een voorstel. Het definitieve examenplan, de cesuur en de vaststelling liggen bij de examencommissie.</i> Deelnemers zien dezelfde onderlegger op de pagina Toetsing en kunnen zichzelf vooraf scoren.</p></div>
 <div class="tabsk"><button class="chip aan" data-t="ta">K1499</button><button class="chip" data-t="tb">K1515</button></div>
 <div id="ta">${formulier(A,'k1499')}</div><div id="tb" hidden>${formulier(B,'k1515')}</div></section>
@@ -126,8 +126,8 @@ document.getElementById('wrap').innerHTML = `
 <tr><td>Veilig en verantwoord AI-gebruik (privacy, stoplicht)</td><td><a href="k1499.html#w4">K1499 wk 4</a></td><td>elke opleiding, vóór de eerste BPV</td></tr>
 <tr><td>Prompten in je vak</td><td><a href="k1499.html#w9">K1499 wk 9</a> + <a href="k1499.html#w10">10</a></td><td>elke opleiding</td></tr>
 <tr><td>Bronnen checken en factchecken</td><td><a href="k1499.html#w11">K1499 wk 11</a></td><td>burgerschap, Nederlands, vakken met onderzoek</td></tr>
-<tr><td>Beeld genereren in je vak</td><td><a href="k1499.html#w12">K1499 wk 12</a></td><td>Design, Bouwkunde</td></tr>
-<tr><td>Bias en AI Act</td><td><a href="k1499.html#w13">K1499 wk 13</a> + <a href="k1499.html#w14">14</a></td><td>burgerschap, loopbaan</td></tr>
+<tr><td>Beeld genereren en bias herkennen</td><td><a href="k1499.html#w12">K1499 wk 12</a></td><td>Design, Bouwkunde, burgerschap</td></tr>
+<tr><td>Auteursrecht en AI Act</td><td><a href="k1499.html#w13">K1499 wk 13</a></td><td>burgerschap, loopbaan</td></tr>
 <tr><td>Een eigen assistent bouwen</td><td><a href="k1515.html#w6">K1515 wk 6</a> + <a href="k1515.html#w8">8</a></td><td>ICT, en elke opleiding met een projectopdracht</td></tr>
 <tr><td>Hoe leert een neuraal netwerk?</td><td><a href="k1515.html#w2">K1515 wk 2</a></td><td>ICT, Techniek &amp; Technologie</td></tr>
 <tr><td>AI testen en evalueren</td><td><a href="k1515.html#w12">K1515 wk 12</a></td><td>ICT (testen), kwaliteitszorg</td></tr></table></div></section>

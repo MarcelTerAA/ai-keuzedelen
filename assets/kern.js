@@ -57,6 +57,28 @@ function startKeuzedeel(){
   const SKEY = 'aikd_'+KD.code;
   let st = lees(SKEY, {t:{}, af:{}, quiz:{}, wd:{}, refl:{}});
   const bewaar = () => schrijf(SKEY, st);
+  // Eenmalige omzetting als de weekindeling is veranderd (KD.migratie in het databestand)
+  const M = KD.migratie;
+  if(M && (st.v||1) < M.versie){
+    const nieuweSleutel = k => {
+      const m = /^(\d+)(\..*)?$/.exec(k); if(!m) return k;
+      const oud = m[1], rest = m[2]||'';
+      const id = rest.split('.')[1];
+      if(id && M.ids[oud+'.'+id]) return M.ids[oud+'.'+id] + rest.slice(1+id.length);
+      return (M.weken[oud]!=null ? M.weken[oud] : oud) + rest;
+    };
+    const samen = (a,b) => typeof a==='string' && typeof b==='string' ? (a&&b&&a!==b ? a+'\n\n'+b : a||b)
+      : typeof a==='boolean' ? (a && b) : typeof a==='number' && typeof b==='number' ? Math.max(a,b) : a;
+    ['t','af','quiz','wd','refl'].forEach(veld => {
+      const oud = st[veld]||{}, nieuw = {};
+      Object.keys(oud).sort((x,y)=>parseFloat(x)-parseFloat(y)).forEach(k => {
+        const nk = nieuweSleutel(k);
+        nieuw[nk] = nk in nieuw ? samen(nieuw[nk], oud[k]) : oud[k];
+      });
+      st[veld] = nieuw;
+    });
+    st.v = M.versie; bewaar();
+  }
   const SCHERMEN = [['start','Overzicht'],['leren','Leren'],['oefenen','Oefenen'],['doen','Opdrachten'],['check','Check']];
 
   document.body.innerHTML = header(KD.titel, KD.code.toUpperCase()+' · '+KD.kort,
@@ -69,6 +91,8 @@ function startKeuzedeel(){
   document.getElementById('menuknop').onclick = () => document.body.classList.toggle('menu-open');
 
   const week = n => KD.weken.find(w => w.nr === n);
+  const NWK = KD.weken.length, LAATSTE = KD.weken[NWK-1].nr, ZELF = 240 - 3*NWK;
+  const TOETSSTART = Math.max(...((KD.toetsing||{}).producten||[{week:LAATSTE}]).map(p=>p.week));
   // Leren + oefenen telt mee zodra het vinkje op het Check-scherm aan staat (gaat automatisch aan na de quiz)
   const weekKlaar = w => (w.opdrachten||[]).every(o => st.af[w.nr+'.'+o.id]) && (!w.urenLeren || st.af[w.nr+'.leren']);
   const urenWeek = w => (w.opdrachten||[]).reduce((s,o)=>s+(o.uren||0),0) + (w.urenLeren||0);
@@ -119,7 +143,7 @@ function startKeuzedeel(){
     zijmenu('start');
     const p = profiel();
     let h = `<section class="hero"><div class="grootA">${A_SVG}</div>
-      <span class="label">Keuzedeel ${KD.code.toUpperCase()} · 240 SBU · 18 weken</span>
+      <span class="label">Keuzedeel ${KD.code.toUpperCase()} · 240 SBU · ${NWK} weken</span>
       <h1>${esc(KD.titel)}</h1><p>${KD.intro}</p>
       <div class="fasebalk">${KD.fases.map(f=>`<span>${esc(f.naam)} · wk ${f.weken[0]}–${f.weken[f.weken.length-1]}</span>`).join('')}</div></section>`;
     if(!p.doelgroep) h += `<div class="kaart zalm"><div class="kop"><span class="ico">👤</span><h3>Eerst: vertel wie je bent</h3></div>
@@ -127,9 +151,9 @@ function startKeuzedeel(){
       <a class="knop" href="#profiel">Profiel invullen →</a></div>`;
     h += `<div class="kaart"><h3 style="margin-top:0">Zo werkt dit keuzedeel</h3>
       <div class="tabelwrap"><table class="tabel"><tr><th></th><th>Wat</th><th>Uren</th></tr>
-      <tr><td>🏫</td><td><b>Contactmoment</b> (1× per week): AI-nieuws, uitleg en demo, werken met begeleiding, discussie</td><td>3 u/wk · 54 u</td></tr>
-      <tr><td>💻</td><td><b>Zelfstandig</b> met deze website: leren, oefenen, opdrachten, beroepsproduct</td><td>±10 u/wk · 186 u</td></tr>
-      <tr><td>🎓</td><td><b>Toets</b>: 2 beroepsproducten + criteriumgericht gesprek</td><td>wk 16–18</td></tr></table></div>
+      <tr><td>🏫</td><td><b>Contactmoment</b> (1× per week): AI-nieuws, uitleg en demo, werken met begeleiding, discussie</td><td>3 u/wk · ${3*NWK} u</td></tr>
+      <tr><td>💻</td><td><b>Zelfstandig</b> met deze website: leren, oefenen, opdrachten, beroepsproduct</td><td>±${Math.round(ZELF/NWK)} u/wk · ${ZELF} u</td></tr>
+      <tr><td>🎓</td><td><b>Toets</b>: 2 beroepsproducten + criteriumgericht gesprek</td><td>wk ${TOETSSTART}–${LAATSTE}</td></tr></table></div>
       <p class="hint">Elke week heeft vijf stappen: <b>Overzicht → Leren → Oefenen → Opdrachten → Check</b>. Je antwoorden worden automatisch bewaard in deze browser en komen samen in je <a href="#logboek">logboek</a> (= je bewijs voor het examen). Exporteer je logboek regelmatig, want als je je browsergegevens wist ben je ze kwijt.</p></div>`;
     h += `<div class="kaart vlak"><h3 style="margin-top:0">Weekplanning</h3><div class="tabelwrap"><table class="tabel">
       <tr><th>Wk</th><th>Thema</th><th>Dossier</th><th>Zelfst.</th><th></th></tr>
@@ -368,7 +392,7 @@ function startKeuzedeel(){
             <div class="scores">${[1,2,3,4].map(n=>`<button class="chip ${v===n?'aan':''}" data-zs="${k}" data-v="${n}" title="${AIKD.NIVEAUS[n-1]}">${n}</button>`).join('')}</div></div>`;}).join('')}</div>
         <p class="cijfer" data-cijfer="${p.id}"></p></div>`;
     });
-    h += `<div class="kaart accent"><div class="kop"><span class="ico">🗣️</span><h3>Criteriumgericht gesprek (week 18)</h3></div><p>${T.gesprek}</p>
+    h += `<div class="kaart accent"><div class="kop"><span class="ico">🗣️</span><h3>Criteriumgericht gesprek (week ${LAATSTE})</h3></div><p>${T.gesprek}</p>
       <h4>Voorbeeldvragen om je op voor te bereiden</h4><ul>${T.vragen.map(v=>`<li>${v}</li>`).join('')}</ul></div>
       <div class="kaart vlak"><b>Normering.</b> ${T.norm}</div>`;
     $in.innerHTML = h;
@@ -385,7 +409,7 @@ function startKeuzedeel(){
       toonCijfers();
     });
     toonCijfers();
-    navbar(['#w18','Week 18'], ['#logboek','Mijn logboek']);
+    navbar(['#w'+LAATSTE,'Week '+LAATSTE], ['#logboek','Mijn logboek']);
   }
 
   /* ---------- logboek ---------- */

@@ -544,7 +544,7 @@ ${ROUTES}
    docent:'Laat studenten elkaars oplossingen red-teamen (met toestemming en in de testomgeving). Iemand uit een ander vak bedenkt andere aanvallen.'},
  uitleg:`<h3>Bias in jouw oplossing</h3>
 <p>Bias kan op vier plekken je oplossing binnenkomen:</p>
-<ul><li><b>Model</b>: de bias uit de trainingsdata van het basismodel (K1499 week 13).</li>
+<ul><li><b>Model</b>: de bias uit de trainingsdata van het basismodel (K1499 week 12).</li>
 <li><b>Data</b>: je kennis en voorbeelden. Zijn ze representatief? Missen er situaties, groepen of talen?</li>
 <li><b>Instructies</b>: jouw formuleringen ("de monteur, hij…").</li>
 <li><b>Gebruik</b>: wie gebruikt het, en wie niet? Vertrouwen gebruikers het te veel?</li></ul>
