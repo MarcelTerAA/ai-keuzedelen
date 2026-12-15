@@ -129,13 +129,13 @@ W.bouwer = (el, cfg, ctx) => {
   const upd = () => {
     el.querySelectorAll('[data-k]').forEach(x=>v[x.dataset.k]=x.value); ctx.set(v);
     const regels = cfg.sjabloon.map(r=>{ const ks = (r.match(/\{(\w+)\}/g)||[]).map(x=>x.slice(1,-1)); if(ks.length && ks.every(k=>!v[k])) return null; return r.replace(/\{(\w+)\}/g,(m,k)=>v[k]||'…'); }).filter(r=>r!==null);
-    const tekst = regels.join('\n');
+    const tekst = regels.join('\n').replace(/\n{3,}/g,'\n\n').trim();
     el.querySelector('#uit').textContent = tekst || '(vul de velden in)';
     if(cfg.meter!==false){
-      const tot = cfg.velden.reduce((s,f)=>s+(f.g||1),0), heb = cfg.velden.reduce((s,f)=>s+((v[f.k]||'').trim()?(f.g||1):0),0);
-      const pct = Math.round(heb/tot*100); el.querySelector('#mt').style.width = pct+'%';
+      const tot = cfg.velden.reduce((s,f)=>s+(f.g??1),0), heb = cfg.velden.reduce((s,f)=>s+((v[f.k]||'').trim()?(f.g??1):0),0);
+      const pct = Math.min(100, Math.round(heb/tot*100)); el.querySelector('#mt').style.width = pct+'%';
       const mist = cfg.velden.filter(f=>f.verplicht && !(v[f.k]||'').trim()).map(f=>f.l.toLowerCase());
-      el.querySelector('#mtl').textContent = `Volledigheid ${pct}%` + (mist.length?` · nog nodig: ${mist.join(', ')}`:' · alle verplichte onderdelen staan erin');
+      el.querySelector('#mtl').textContent = `${cfg.meterLabel||'Volledigheid'} ${pct}%` + (mist.length?` · nog nodig: ${mist.join(', ')}`:' · alle verplichte onderdelen staan erin');
     }
     ctx.log(cfg.titel, tekst);
   };
