@@ -6,7 +6,7 @@
 <title>Docentenhandleiding AI-keuzedelen – Ter AA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/stijl.css?v=11">
+<link rel="stylesheet" href="assets/stijl.css?v=12">
 <link rel="icon" href="assets/a.svg" type="image/svg+xml">
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
@@ -31,10 +31,10 @@ section{margin-top:34px}
 </style>
 </head>
 <body class="kd-docent">
-<script src="assets/logo.js?v=11"></script>
-<script src="assets/kern.js?v=11"></script>
-<script src="data/k1499.js?v=11"></script><script>window.KD1499 = window.KD;</script>
-<script src="data/k1515.js?v=11"></script><script>window.KD1515 = window.KD;</script>
+<script src="assets/logo.js?v=12"></script>
+<script src="assets/kern.js?v=12"></script>
+<script src="data/k1499.js?v=12"></script><script>window.KD1499 = window.KD;</script>
+<script src="data/k1515.js?v=12"></script><script>window.KD1515 = window.KD;</script>
 <div id="kop"></div>
 <div class="wrap" id="wrap"></div>
 <script>
@@ -77,7 +77,7 @@ const formulier = (KD, kd) => {
 const zelfstudieDocent = KD => { const Z = KD.zelfstudie; if(!Z) return '';
   return `<div class="kaart accent"><h3 style="margin-top:0">Zo werkt de zelfstudie</h3>
   <ul><li>Studenten werken in hun <b>eigen tempo</b> door de ${KD.weken.length} weken op de site (richtlijn ±${Z.uurPerWeek} uur per week). Elke week heeft een stappenplan, een tip (afgeleid van de docententips hieronder), uitleg bij alle quizvragen en een kaart "Vastgelopen?" met een voorgevulde mail naar <b>${esc(Z.email)}</b>.</li>
-  <li>Studenten zonder stage kiezen een van de <b>casussen</b> (ICT, Bouw, T&amp;T, Design) in de map <code>casussen/</code>. Bij een casus geef jij bij controlepunt 1 namens de opdrachtgever groen licht.</li>
+  <li>Studenten zonder stage kiezen een van de <b>casussen</b> (ICT, Bouw, T&amp;T, Design) in de map <code>casussen/</code>: bewust klein, met één taak, één soort gebruiker, één kort stuk kennis en 3 testvragen. Bij een casus geef jij bij controlepunt 1 namens de opdrachtgever groen licht.</li>
   <li>Opdrachten die een klas nodig hadden zijn vervangen: red-teamen met een tweede AI als aanvaller en iemand uit de omgeving (wk 14), een demovideo voor de opdrachtgever en een oefengesprek met AI als examinator (wk 17). Het criteriumgericht gesprek is op afspraak.</li></ul></div>
   <div class="tabelwrap"><table class="tabel"><tr><th>Controlepunt</th><th>Student stuurt</th><th>Jij geeft terug</th></tr>
   ${Z.controlepunten.map((c,i)=>`<tr><td><b>${i+1}. ${esc(c.titel)}</b><br><span class="hint">na week ${c.na}</span></td><td><ul style="margin:0">${c.stuur.map(x=>`<li>${esc(x)}</li>`).join('')}<li>geëxporteerd logboek</li></ul></td><td>${esc(c.terug)}</td></tr>`).join('')}</table></div>

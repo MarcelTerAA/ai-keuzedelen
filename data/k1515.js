@@ -50,13 +50,13 @@ weken:[
 <li>iemand uit je omgeving die in jouw vak werkt, of je <b>bijbaan</b>.</li></ul>
 Je testgebruikers (week 13) zijn dan mensen uit die doelgroep: docenten, studenten uit een ander leerjaar of vakmensen uit je omgeving.</div>
 <h3>Casussen voor als je geen stage of werk hebt</h3>
-<p>Kies een casus die bij je opleiding past. Lees de vraag van de opdrachtgever en download de documenten: die gebruik je later als kennis voor je assistent. Bij een casus geeft je docent bij controlepunt 1 namens de opdrachtgever groen licht.</p>
+<p>Kies een casus die bij je opleiding past. Elke casus is bewust klein: één taak, één soort gebruiker en één kort stuk kennis dat je later aan je assistent geeft. Bij een casus geeft je docent bij controlepunt 1 namens de opdrachtgever groen licht.</p>
 <table><tr><th>Casus</th><th>Opdrachtgever wil…</th></tr>
-<tr><td>💻 <a href="casussen/ict-servicedesk-kempenwerk.html" target="_blank">ICT: Servicedesk KempenWerk IT</a></td><td>een assistent die eerstelijnsmedewerkers helpt met de kennisbank, klantantwoorden en ticket-samenvattingen</td></tr>
-<tr><td>🏗️ <a href="casussen/bouw-renovatie-peelrand.html" target="_blank">Bouwkunde: Renovatie Bouwcombinatie Peelrand</a></td><td>een vraagbaak voor bewoners en onderaannemers over planning, werkwijze en veiligheid</td></tr>
-<tr><td>⚙️ <a href="casussen/tt-werkplaats-dommeldal.html" target="_blank">T&amp;T: Werkplaats Dommeldal Metaal</a></td><td>een storingsassistent voor de compressor, met veiligheid (LOTO) voorop</td></tr>
-<tr><td>🎨 <a href="casussen/design-studio-korenschoof.html" target="_blank">Design: Studio Lijnwerk × Bakkerij De Korenschoof</a></td><td>een huisstijl-assistent voor teksten en beeldprompts in de tone of voice van de bakkerij</td></tr></table>
-<p class="hint">De casus opent in een nieuw tabblad. Kopieer de tekst van de documenten naar Word, of sla ze op als PDF (Ctrl+P), en gebruik ze als kennis voor je assistent.</p>
+<tr><td>💻 <a href="casussen/ict-servicedesk-kempenwerk.html" target="_blank">ICT: Servicedesk KempenWerk IT</a></td><td>een assistent die een nieuwe collega helpt bij 3 veelvoorkomende vragen (wachtwoord, MFA, Outlook)</td></tr>
+<tr><td>🏗️ <a href="casussen/bouw-renovatie-peelrand.html" target="_blank">Bouwkunde: Renovatie Lindelaan</a></td><td>een assistent die vragen van bewoners over hun verbouwing beantwoordt</td></tr>
+<tr><td>⚙️ <a href="casussen/tt-werkplaats-dommeldal.html" target="_blank">T&amp;T: Compressor Dommeldal Metaal</a></td><td>een assistent die een monteur helpt bij 5 foutcodes van één compressor</td></tr>
+<tr><td>🎨 <a href="casussen/design-studio-korenschoof.html" target="_blank">Design: Social posts voor Bakkerij De Korenschoof</a></td><td>een assistent die Instagram-teksten schrijft in de stijl van de bakkerij</td></tr></table>
+<p class="hint">De casus opent in een nieuw tabblad. Onderaan staat de kennis (dit is je kennis) en 3 testvragen om mee te beginnen. Kopieer de kennis naar een Word-document of sla de pagina op als PDF (Ctrl+P). Je mag de casus kleiner maken, maar niet groter.</p>
 ${ROUTES}`,
  oefening:[{type:'zelfscan', id:'intake', ico:'📊', titel:'Intake: ben ik klaar om te bouwen?', intro:'Scoor je jezelf op de eerste vier vragen gemiddeld lager dan 3? Neem dan eerst K1499 week 2, 3, 4 en 9 door: die staan open op deze site (deel 1). Twijfel je? Mail je docent.',
    items:['Ik kan uitleggen hoe een taalmodel werkt (tokens, kansen, hallucinaties)','Ik schrijf goede prompts met taak, doel, context, toon en vorm','Ik controleer AI-output systematisch op betrouwbaarheid','Ik ken de regels rond privacy, auteursrecht en de AI Act','Ik heb weleens een eigen GPT, Gem, Project of agent gemaakt','Ik heb weleens met een API of Python gewerkt','Ik kan eisen opstellen voor een product of systeem','Ik kan een test opzetten en resultaten analyseren']},
@@ -299,7 +299,7 @@ ${ROUTES}`,
  reflectie:'Hoeveel zelfstandigheid krijgt jouw oplossing, en welke regels leg je vast als handhaving in plaats van als verzoek?'},
 
 {nr:7, fase:'Samenstellen', titel:'Data verzamelen, ordenen en geschikt maken', dossier:'W1 · data', urenLeren:3,
- tip:'Houd je testdata strikt gescheiden van de data die je oplossing \'kent\', anders meet je in week 12 niets. Gebruik je documenten van een bedrijf? Vraag eerst toestemming en leg die vast. De documenten van de casussen mag je altijd gebruiken.',
+ tip:'Houd je testdata strikt gescheiden van de data die je oplossing \'kent\', anders meet je in week 12 niets. Gebruik je documenten van een bedrijf? Vraag eerst toestemming en leg die vast. De kennis uit de casussen mag je altijd gebruiken.',
  doelen:['de benodigde data doelgericht verzamelen en ordenen','datakwaliteit beoordelen','data geschikt maken: opschonen, structureren, anonimiseren','rechten op data bepalen'],
  contact:{tijdlijn:T('een rechtszaak of discussie over trainingsdata','Soorten data: kennisdocumenten, voorbeelden (input → gewenste output), testdata. Datakwaliteit: juist, actueel, volledig, representatief, consistent. Structureren voor AI: kopjes, korte stukken, metadata. Anonimiseren. Rechten: auteursrecht, eigendom, vertrouwelijkheid. Train/test-split.','Data-inventaris + opschonen van eigen data','Is meer data altijd beter?'),
    stelling:'Met slechte data kan geen enkel AI-model een goede oplossing maken.',
