@@ -309,7 +309,7 @@ Waar in de opdrachten "stagebedrijf" of "werkgever" staat, lees je dan: je oplei
   {v:'Wat hoort minimaal in je testdocumentatie?',o:['Alleen de winnende tool en het eindcijfer','Datum, tool, versie, prompt, score, toelichting','Screenshots van alle antwoorden, zonder uitleg','Je eigen mening over welke tool het prettigst voelde'],g:1}],
  reflectie:'Welke tool verraste je positief of negatief tijdens het testen?'},
 
-{nr:8, fase:'Kiezen', titel:'Kiezen en adviseren', dossier:'W1 · afstemmen en kiezen', urenLeren:2,
+{nr:8, fase:'Kiezen', titel:'Kiezen, adviseren en BP1 afronden', dossier:'W1 · afstemmen en kiezen · BP1', urenLeren:2,
  doelen:['bevindingen bespreken met je opdrachtgever (begeleider, leidinggevende of docent)','een onderbouwde keuze maken','beroepsproduct 1 (Tooladvies) afronden'],
  contact:{tijdlijn:T('AI-beleid bij bedrijven','Een advies opbouwen: situatie, eisen, vergelijking, testresultaten, keuze, risico\'s en afspraken. Gesprekstechniek: je bevindingen helder presenteren aan een leidinggevende.','Rollenspel adviesgesprek (student = medewerker, medestudent = leidinggevende) + feedback','Wat doe je als je leidinggevende het niet met je eens is?'),
    stelling:'Een medewerker moet zelf mogen kiezen welke AI-tool hij of zij gebruikt.',
