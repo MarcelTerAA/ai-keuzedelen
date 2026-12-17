@@ -6,7 +6,7 @@
 <title>Docentenhandleiding AI-keuzedelen – Ter AA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/stijl.css?v=8">
+<link rel="stylesheet" href="assets/stijl.css?v=11">
 <link rel="icon" href="assets/a.svg" type="image/svg+xml">
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:22px 16px 60px}
@@ -31,10 +31,10 @@ section{margin-top:34px}
 </style>
 </head>
 <body class="kd-docent">
-<script src="assets/logo.js?v=8"></script>
-<script src="assets/kern.js?v=8"></script>
-<script src="data/k1499.js?v=8"></script><script>window.KD1499 = window.KD;</script>
-<script src="data/k1515.js?v=8"></script><script>window.KD1515 = window.KD;</script>
+<script src="assets/logo.js?v=11"></script>
+<script src="assets/kern.js?v=11"></script>
+<script src="data/k1499.js?v=11"></script><script>window.KD1499 = window.KD;</script>
+<script src="data/k1515.js?v=11"></script><script>window.KD1515 = window.KD;</script>
 <div id="kop"></div>
 <div class="wrap" id="wrap"></div>
 <script>
@@ -74,6 +74,15 @@ const formulier = (KD, kd) => {
   + `<div class="kaart vlak"><h3 style="margin-top:0">Criteriumgericht gesprek: vragenbank</h3><ol>${KD.toetsing.vragen.map(v=>`<li>${esc(v)}</li>`).join('')}</ol></div>`;
 };
 
+const zelfstudieDocent = KD => { const Z = KD.zelfstudie; if(!Z) return '';
+  return `<div class="kaart accent"><h3 style="margin-top:0">Zo werkt de zelfstudie</h3>
+  <ul><li>Studenten werken in hun <b>eigen tempo</b> door de ${KD.weken.length} weken op de site (richtlijn ±${Z.uurPerWeek} uur per week). Elke week heeft een stappenplan, een tip (afgeleid van de docententips hieronder), uitleg bij alle quizvragen en een kaart "Vastgelopen?" met een voorgevulde mail naar <b>${esc(Z.email)}</b>.</li>
+  <li>Studenten zonder stage kiezen een van de <b>casussen</b> (ICT, Bouw, T&amp;T, Design) in de map <code>casussen/</code>. Bij een casus geef jij bij controlepunt 1 namens de opdrachtgever groen licht.</li>
+  <li>Opdrachten die een klas nodig hadden zijn vervangen: red-teamen met een tweede AI als aanvaller en iemand uit de omgeving (wk 14), een demovideo voor de opdrachtgever en een oefengesprek met AI als examinator (wk 17). Het criteriumgericht gesprek is op afspraak.</li></ul></div>
+  <div class="tabelwrap"><table class="tabel"><tr><th>Controlepunt</th><th>Student stuurt</th><th>Jij geeft terug</th></tr>
+  ${Z.controlepunten.map((c,i)=>`<tr><td><b>${i+1}. ${esc(c.titel)}</b><br><span class="hint">na week ${c.na}</span></td><td><ul style="margin:0">${c.stuur.map(x=>`<li>${esc(x)}</li>`).join('')}<li>geëxporteerd logboek</li></ul></td><td>${esc(c.terug)}</td></tr>`).join('')}</table></div>
+  <p class="hint">Mails van studenten hebben een vast onderwerp (bijv. "K1515 controlepunt 2: Eisen en ontwerp" of "K1515 week 9 – vraag"), zodat je ze in Outlook met een regel in een map kunt laten vallen.</p>`;
+};
 const uren = KD => { const z = KD.weken.reduce((s,w)=>s+(w.urenLeren||0)+(w.opdrachten||[]).reduce((t,o)=>t+o.uren,0),0); return z; };
 
 document.getElementById('wrap').innerHTML = `
@@ -90,11 +99,12 @@ document.getElementById('wrap').innerHTML = `
 <p>De keuzedelen zijn zo opgebouwd dat ze ook <b>als losse modules</b> in het reguliere onderwijs bruikbaar zijn (zie §6). Zo werkt het keuzedeel ook als opstap naar AI als vast onderdeel van elke opleiding.</p>
 <div class="tabelwrap"><table class="tabel"><tr><th></th><th>K1499 – Werken met generatieve AI</th><th>K1515 – Eigen AI-oplossing samenstellen</th></tr>
 <tr><td>Rol</td><td>AI-gebruiker</td><td>AI-bouwer</td></tr>
+<tr><td>Werkvorm</td><td>lescyclus met wekelijks contactmoment (3 uur) onder begeleiding van een docent</td><td><b>zelfstudie in eigen tempo</b>: geen lessen; vragen per mail aan ${esc(B.zelfstudie?B.zelfstudie.email:'de docent')}, feedback bij ${B.zelfstudie?B.zelfstudie.controlepunten.length:0} controlepunten (zie §4)</td></tr>
 <tr><td>Doelgroep (dossier)</td><td>werkenden met weinig AI-ervaring, alle sectoren</td><td>werkenden niveau 3/4 met basiskennis generatieve AI</td></tr>
 <tr><td>Werkprocessen</td><td>W1 kiest AI-tool(s) · W2 zet AI-tools in</td><td>W1 stelt AI-oplossing samen · W2 evalueert en verbetert</td></tr>
 <tr><td>Fasen</td><td>${A.fases.map(f=>esc(f.naam)).join(' · ')}</td><td>${B.fases.map(f=>esc(f.naam)).join(' · ')}</td></tr>
 <tr><td>Beroepsproducten</td><td>BP1 Tooladvies (wk 8) · BP2 Praktijkopdracht (wk 14)</td><td>BP1 Samengestelde AI-oplossing (wk 11) · BP2 Evaluatie + advies (wk 16)</td></tr>
-<tr><td>Volgorde</td><td colspan="2">Na elkaar: K1499 (bijv. semester 1), daarna K1515 (semester 2). Instromen in K1515 zonder K1499 kan na een intake (week 1 van K1515), eventueel met K1499 week 2, 3, 4 en 9 als voorbereidende stof.</td></tr></table></div>
+<tr><td>Volgorde</td><td colspan="2">Na elkaar: eerst K1499, daarna K1515. Omdat K1515 zelfstudie in eigen tempo is, kan een deelnemer er starten zodra K1499 is afgerond. Instromen in K1515 zonder K1499 kan na een intake (week 1 van K1515), eventueel met K1499 week 2, 3, 4 en 9 als voorbereidende stof.</td></tr></table></div>
 <p class="hint">Kanttekening bij het dossier van K1515: daar staat "wet- en regelgeving zoals de AIGP". AIGP is een certificering (IAPP, AI Governance Professional), geen wet. In het lesmateriaal is de EU AI Act de wettelijke basis en wordt AIGP uitgelegd als mogelijke vervolgcertificering.</p></section>
 
 <section id="uren"><h2>2. Weekritme en urenverantwoording</h2>
@@ -102,11 +112,12 @@ document.getElementById('wrap').innerHTML = `
 <div class="tijdlijn"><div><b>0:00–0:20</b><span><b>AI-nieuws van de week</b>: deelnemers brengen om de beurt een actueel item in. Zo blijft het materiaal actueel.</span></div><div><b>0:20–1:20</b><span><b>Uitleg en live demo</b>: kern van de week, altijd met een demo in een AI-tool.</span></div><div><b>1:20–2:30</b><span><b>Werken met begeleiding</b>: oefening of beroepsproduct, de docent loopt rond en geeft feedback.</span></div><div><b>2:30–3:00</b><span><b>Discussie en reflectie</b>: de stelling van de week (deelnemers kiezen vooraf hun positie op de site).</span></div></div></div>
 <div class="tabelwrap"><table class="tabel"><tr><th></th><th>Contact</th><th>Zelfstandig op de site (leren + opdrachten)</th><th>Toetsing, buffer, BPV-afstemming</th><th>Totaal</th></tr>
 <tr><td>K1499</td><td>${A.weken.length} × 3 = ${3*A.weken.length} u</td><td>${uren(A)} u</td><td>${240-3*A.weken.length-uren(A)} u</td><td>240 SBU</td></tr>
-<tr><td>K1515</td><td>${B.weken.length} × 3 = ${3*B.weken.length} u</td><td>${uren(B)} u</td><td>${240-3*B.weken.length-uren(B)} u</td><td>240 SBU</td></tr></table></div>
+<tr><td>K1515 (zelfstudie)</td><td>0 u (begeleiding op afstand)</td><td>${uren(B)} u</td><td>${240-uren(B)} u</td><td>240 SBU</td></tr></table></div>
+<p class="hint">Bij K1515 vervangt zelfstudie het contactmoment. De uren die bij K1499 naar het contactmoment gaan, zitten bij K1515 in de kolom toetsing, buffer en BPV-afstemming: extra tijd voor de opdrachtgever, de gebruikerstest en de controlepunten.</p>
 <p class="hint">De urentelling komt rechtstreeks uit de weekdata (data/k1499.js en data/k1515.js) en past zich aan als je daar uren wijzigt.</p></section>
 
 <section id="a"><h2>3. K1499 – contactmomenten per week</h2>${weken(A,'k1499.html')}</section>
-<section id="b"><h2>4. K1515 – contactmomenten per week</h2>${weken(B,'k1515.html')}</section>
+<section id="b"><h2>4. K1515 – zelfstudie met begeleiding op afstand</h2>${zelfstudieDocent(B)}<h3>Weekinhoud (achtergrond)</h3><p class="hint">Hieronder staat per week de opzet zoals die in een lescyclus zou lopen, met je docententips. In de zelfstudievorm zien studenten deze tijdlijn niet; zij krijgen per week een stappenplan, een tip en de stelling met een onderbouwing die in hun logboek komt.</p>${weken(B,'k1515.html')}</section>
 
 <section id="toets"><h2>5. Toetsing, beoordeling en onderlegger</h2>
 <p>Per keuzedeel twee beroepsproducten (één per werkproces) en een criteriumgericht gesprek. De criteria zijn letterlijk de gedragscriteria uit het kwalificatiedossier. Het <b>logboek</b> dat deelnemers exporteren (prompts, iteraties, factchecks, testsets, configuratie) is het procesbewijs.</p>
@@ -114,7 +125,7 @@ document.getElementById('wrap').innerHTML = `
 <li>Scoor elk gedragscriterium op een schaal van <b>1 tot 4</b>: ${N.map((t,i)=>`<b>${i+1}</b> = ${t.toLowerCase()}`).join(', ')}. De <b>beoordelaarsonderlegger</b> (onder elk formulier) beschrijft per criterium wat bij elke score hoort en waar je het bewijs vindt.</li>
 <li>Per werkproces volgt een <b>cijfer</b>: <code>1 + 9 × (punten − aantal criteria) / (3 × aantal criteria)</code>. Alles op 3 geeft een 7,0, alles op 4 een 10, gemiddeld 2,5 geeft een 5,5. Op het scherm rekent het formulier automatisch; op papier gebruik je de omrekentabel.</li>
 <li>Een werkproces is <b>voldoende</b> bij een cijfer van 5,5 of hoger, als geen enkel criterium een 1 heeft en het <b>kritische criterium</b> (werken volgens (wettelijke) kaders) minimaal een 3 is.</li>
-<li>Het <b>criteriumgericht gesprek</b> (K1499 week 15, begint met een pitch van 5 minuten; K1515 week 18) bevestigt of corrigeert de scores: pas een score aan als het gesprek laat zien dat het bewijs niet (of juist wel) van de deelnemer zelf is.</li></ol>
+<li>Het <b>criteriumgericht gesprek</b> (K1499 week 15, begint met een pitch van 5 minuten; K1515 op afspraak, online of op school, aangevraagd bij controlepunt 4) bevestigt of corrigeert de scores: pas een score aan als het gesprek laat zien dat het bewijs niet (of juist wel) van de deelnemer zelf is.</li></ol>
 <p class="hint" style="margin:0"><i>Dit is een voorstel. Het definitieve examenplan, de cesuur en de vaststelling liggen bij de examencommissie.</i> Deelnemers zien dezelfde onderlegger op de pagina Toetsing en kunnen zichzelf vooraf scoren.</p></div>
 <div class="tabsk"><button class="chip aan" data-t="ta">K1499</button><button class="chip" data-t="tb">K1515</button></div>
 <div id="ta">${formulier(A,'k1499')}</div><div id="tb" hidden>${formulier(B,'k1515')}</div></section>

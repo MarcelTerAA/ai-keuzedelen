@@ -92,7 +92,21 @@ function startKeuzedeel(){
 
   const week = n => KD.weken.find(w => w.nr === n);
   const NWK = KD.weken.length, LAATSTE = KD.weken[NWK-1].nr, ZELF = 240 - 3*NWK;
-  const TOETSSTART = Math.max(...((KD.toetsing||{}).producten||[{week:LAATSTE}]).map(p=>p.week));
+  // Zelfstudievorm (KD.zelfstudie): geen contactmomenten, hulp per mail, controlepunten
+  const Z = KD.zelfstudie || null;
+  const mailLink = (onderwerp, tekst) => `mailto:${Z.email}?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}`;
+  const hulpKaart = w => !Z ? '' : `<div class="kaart vlak"><div class="kop"><span class="ico">📧</span><h3>Vastgelopen?</h3></div>
+      <ol style="margin:4px 0 10px"><li>Lees de uitleg bij <a href="#w${w.nr}/leren">Leren</a> en de tip van deze week nog eens.</li>
+      <li>Vraag een AI-tool om hulp: <i>"Ik werk aan [opdracht] voor mijn AI-oplossing. Dit wil ik: … Dit heb ik geprobeerd: … Dit gaat mis: … Help me stap voor stap, zonder het voor me te doen."</i> Zet er geen persoonsgegevens in.</li>
+      <li>Kom je er nog niet uit? Mail je docent. De knop zet de mail voor je klaar; vul hem aan en voeg een schermafbeelding toe.</li></ol>
+      <a class="knop klein" href="${mailLink(`${KD.code.toUpperCase()} week ${w.nr} – vraag`, `Week ${w.nr}: ${w.titel}\nOpdracht: \n\nWat wilde ik doen:\n\nWat heb ik al geprobeerd:\n\nWat ging er mis (foutmelding, schermafbeelding als bijlage):\n\n`)}">📧 Mail je vraag naar ${esc(Z.email)}</a></div>`;
+  const controleKaart = w => { if(!Z) return ''; const c = Z.controlepunten.find(x=>x.na===w.nr); if(!c) return '';
+    const i = Z.controlepunten.indexOf(c)+1;
+    return `<div class="kaart zalm"><div class="kop"><span class="ico">📬</span><h3>Controlepunt ${i}: ${esc(c.titel)}</h3></div>
+      <p>${c.uitleg}</p><h4>Stuur mee</h4><ul>${c.stuur.map(x=>`<li>${x}</li>`).join('')}<li>je geëxporteerde <a href="#logboek">logboek</a> (.md)</li></ul>
+      <p class="hint">${c.terug}</p>
+      <a class="knop klein oranje" href="${mailLink(`${KD.code.toUpperCase()} controlepunt ${i}: ${c.titel}`, `Hallo,\n\nHierbij mijn werk voor controlepunt ${i} (${c.titel}).\n\nMijn beroep/opleiding: \nMijn opdrachtgever (functie of casus): \n\nBijlagen:\n${c.stuur.map(x=>'- '+x.replace(/<[^>]+>/g,'')).join('\n')}\n- mijn logboek\n\nMijn vraag of twijfel (optioneel):\n\n`)}">📬 Controlepunt ${i} insturen</a></div>`; };
+  const TOETSSTART =Math.max(...((KD.toetsing||{}).producten||[{week:LAATSTE}]).map(p=>p.week));
   // Leren + oefenen telt mee zodra het vinkje op het Check-scherm aan staat (gaat automatisch aan na de quiz)
   const weekKlaar = w => (w.opdrachten||[]).every(o => st.af[w.nr+'.'+o.id]) && (!w.urenLeren || st.af[w.nr+'.leren']);
   const urenWeek = w => (w.opdrachten||[]).reduce((s,o)=>s+(o.uren||0),0) + (w.urenLeren||0);
@@ -143,13 +157,24 @@ function startKeuzedeel(){
     zijmenu('start');
     const p = profiel();
     let h = `<section class="hero"><div class="grootA">${A_SVG}</div>
-      <span class="label">Keuzedeel ${KD.code.toUpperCase()} · 240 SBU · ${NWK} weken</span>
+      <span class="label">Keuzedeel ${KD.code.toUpperCase()} · 240 SBU · ${Z?'zelfstudie in eigen tempo':NWK+' weken'}</span>
       <h1>${esc(KD.titel)}</h1><p>${KD.intro}</p>
       <div class="fasebalk">${KD.fases.map(f=>`<span>${esc(f.naam)} · wk ${f.weken[0]}–${f.weken[f.weken.length-1]}</span>`).join('')}</div></section>`;
     if(!p.doelgroep) h += `<div class="kaart zalm"><div class="kop"><span class="ico">👤</span><h3>Eerst: vertel wie je bent</h3></div>
       <p>Alle opdrachten voer je uit in <b>je eigen beroep</b>. Kies in je profiel je opleiding of werkveld en welke AI-tools je hebt (gratis of betaald). Dan krijg je voorbeelden en extra opdrachten die bij jou passen.</p>
       <a class="knop" href="#profiel">Profiel invullen →</a></div>`;
-    h += `<div class="kaart"><h3 style="margin-top:0">Zo werkt dit keuzedeel</h3>
+    if(Z) h += `<div class="kaart"><h3 style="margin-top:0">Zo werkt dit keuzedeel: zelfstudie in je eigen tempo</h3>
+      <div class="tabelwrap"><table class="tabel"><tr><th></th><th>Wat</th><th>Uren</th></tr>
+      <tr><td>💻</td><td><b>Zelfstandig</b> met deze website: leren, oefenen, opdrachten, beroepsproducten. Er zijn geen lessen; je bepaalt zelf wanneer je werkt.</td><td>240 SBU · richtlijn ±${Z.uurPerWeek} u per week, ${NWK} weken</td></tr>
+      <tr><td>📬</td><td><b>${Z.controlepunten.length} controlepunten</b>: je stuurt je werk per mail in en krijgt feedback of groen licht.</td><td>${Z.controlepunten.map(c=>'na wk '+c.na).join(' · ')}</td></tr>
+      <tr><td>🎓</td><td><b>Toets</b>: 2 beroepsproducten + criteriumgericht gesprek op afspraak</td><td>na wk ${LAATSTE-2}</td></tr>
+      <tr><td>📧</td><td><b>Vastgelopen?</b> Mail je vraag naar <a href="mailto:${Z.email}">${Z.email}</a>. Op elke weekpagina staat een knop die de mail voor je klaarzet.</td><td></td></tr></table></div>
+      <h4>Tips om zelfstandig te werken</h4><ul>
+      <li><b>Plan vaste momenten</b> in je week (bijv. twee blokken van 3 uur en twee van 2 uur) en zet ze in je agenda.</li>
+      <li>De weeknummers zijn een <b>richtlijn</b>: sneller of langzamer mag, maar houd de volgorde aan.</li>
+      <li>Elke week heeft vijf stappen: <b>Overzicht → Leren → Oefenen → Opdrachten → Check</b>. Maak de check pas als je de uitleg hebt gelezen; bij elke vraag zie je daarna waarom het antwoord klopt.</li>
+      <li>Je antwoorden worden bewaard in deze browser en komen samen in je <a href="#logboek">logboek</a> (= je bewijs). <b>Exporteer je logboek</b> regelmatig en stuur het mee bij elk controlepunt.</li></ul></div>`;
+    else h += `<div class="kaart"><h3 style="margin-top:0">Zo werkt dit keuzedeel</h3>
       <div class="tabelwrap"><table class="tabel"><tr><th></th><th>Wat</th><th>Uren</th></tr>
       <tr><td>🏫</td><td><b>Contactmoment</b> (1× per week): AI-nieuws, uitleg en demo, werken met begeleiding, discussie</td><td>3 u/wk · ${3*NWK} u</td></tr>
       <tr><td>💻</td><td><b>Zelfstandig</b> met deze website: leren, oefenen, opdrachten, beroepsproduct</td><td>±${Math.round(ZELF/NWK)} u/wk · ${ZELF} u</td></tr>
@@ -245,7 +270,7 @@ function startKeuzedeel(){
           <h4>Dit lever je in week ${p.week} in</h4><ul>${p.inhoud.map(x=>`<li>${x}</li>`).join('')}</ul>
           <h4>Zo bouw je het op, week voor week</h4>
           <div class="tijdlijn">${route.map(x=>`<div><b>${x.nr===w.nr?'nu: ':''}wk ${x.nr}</b><span>${x.opdrachten.filter(hoort).map(o=>esc(o.titel)).join(' · ')}</span></div>`).join('')}</div>
-          <p class="hint" style="margin:10px 0 0">Nog geen stage of werk? Kies een vak- of praktijkdocent, het schoolbedrijf of een casus van je docent als opdrachtgever. Bekijk ook <a href="#toetsing">hoe je beoordeeld wordt</a>.</p></div>`;
+          <p class="hint" style="margin:10px 0 0">Nog geen stage of werk? Kies een vak- of praktijkdocent, het schoolbedrijf of ${Z?'een van de casussen van deze site':'een casus van je docent'} als opdrachtgever. Bekijk ook <a href="#toetsing">hoe je beoordeeld wordt</a>.</p></div>`;
       } else if(w.nr>p.start && w.nr<=p.week && route.some(x=>x.nr===w.nr)){
         h += `<div class="kaart vlak bouwbalk">🧩 <b>Deze week bouw je aan ${esc(kort)}</b> · inleveren week ${p.week} · <a href="#w${p.start}">wat is het eindproduct?</a></div>`;
       }
@@ -263,7 +288,21 @@ function startKeuzedeel(){
     if(scherm==='start'){
       h += `<div class="kaart accent"><div class="kop"><span class="ico">🎯</span><h3>Na deze week kun je…</h3></div><ul>${w.doelen.map(d=>`<li>${d}</li>`).join('')}</ul></div>`;
       h += eindproduct(w);
-      if(w.contact){
+      if(Z){
+        const nieuws = w.contact && w.contact.tijdlijn[0] && /^AI-nieuws/.test(w.contact.tijdlijn[0][1]) ? w.contact.tijdlijn[0][1].replace(/^AI-nieuws van de week:\s*/,'') : '';
+        h += `<div class="kaart"><div class="kop"><span class="ico">🧭</span><h3>Zo pak je deze week aan</h3></div><ol>
+          <li><b>Leren</b> (±${w.urenLeren||1} u met Oefenen): lees de uitleg en bekijk de bronnen.</li>
+          <li><b>Oefenen</b>: doe de interactieve oefening(en).</li>
+          <li><b>Opdrachten</b>: ${(w.opdrachten||[]).map(o=>esc(o.titel)+' ('+o.uren+' u)').join(', ')||'geen'}.</li>
+          <li><b>Check</b>: maak de vragen, lees de uitleg bij je fouten en schrijf je reflectie.</li></ol>
+          ${nieuws?`<p class="hint" style="margin:0">Extra (optioneel): zoek één actueel nieuwsbericht over <i>${esc(nieuws)}</i> en noem het in je reflectie.</p>`:''}</div>`;
+        if(w.tip) h += `<div class="kaart blauw"><div class="kop"><span class="ico">💡</span><h3>Tip van je docent</h3></div><p style="margin:0">${w.tip}</p></div>`;
+        if(w.contact && w.contact.stelling) h += `<div class="stelling"><span class="nr">Stelling van de week</span><h2>${esc(w.contact.stelling)}</h2>
+          <div class="schaal opties twee" style="grid-template-columns:repeat(4,1fr)">${['Helemaal eens','Eens','Oneens','Helemaal oneens'].map(v=>`<button class="chip ${st.t[w.nr+'.stelling']===v?'aan':''}" data-st="${v}">${v}</button>`).join('')}</div>
+          <label class="veld">Waarom? Onderbouw je mening in 3–4 zinnen (komt in je logboek)</label>
+          <textarea data-t="${w.nr}.stellingwaarom" placeholder="Ik vind dit … omdat … Een voorbeeld uit mijn vak: …">${esc(st.t[w.nr+'.stellingwaarom']||'')}</textarea><div class="bewaard" data-b="${w.nr}.stellingwaarom"></div></div>`;
+        h += controleKaart(w);
+      } else if(w.contact){
         h += `<div class="kaart"><div class="kop"><span class="ico">🏫</span><h3>Contactmoment (3 uur)</h3></div>
           <div class="tijdlijn">${w.contact.tijdlijn.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join('')}</div></div>`;
         if(w.contact.stelling) h += `<div class="stelling"><span class="nr">Stelling van de week</span><h2>${esc(w.contact.stelling)}</h2>
@@ -273,6 +312,7 @@ function startKeuzedeel(){
       h += `<div class="kaart vlak"><div class="kop"><span class="ico">🗓️</span><h3>Zelfstandig deze week (${urenGedaanWeek(w)} van ±${urenWeek(w)} uur af)</h3></div><ul>
         ${w.urenLeren?`<li>Leren + oefenen: ${w.urenLeren} u ${st.af[w.nr+'.leren']?'✅':''}</li>`:''}
         ${(w.opdrachten||[]).map(o=>`<li>${esc(o.titel)}: ${o.uren} u ${st.af[w.nr+'.'+o.id]?'✅':''}</li>`).join('')}</ul></div>`;
+      h += hulpKaart(w);
     }
     if(scherm==='leren'){
       h += `<div class="uitleg kaart">${w.uitleg}</div>`;
@@ -294,6 +334,7 @@ function startKeuzedeel(){
           ${proBlok(o.pro)}
         </div>`;
       });
+      h += controleKaart(w) + hulpKaart(w);
     }
     if(scherm==='check'){
       h += `<div id="quiz"></div>
@@ -392,7 +433,7 @@ function startKeuzedeel(){
             <div class="scores">${[1,2,3,4].map(n=>`<button class="chip ${v===n?'aan':''}" data-zs="${k}" data-v="${n}" title="${AIKD.NIVEAUS[n-1]}">${n}</button>`).join('')}</div></div>`;}).join('')}</div>
         <p class="cijfer" data-cijfer="${p.id}"></p></div>`;
     });
-    h += `<div class="kaart accent"><div class="kop"><span class="ico">🗣️</span><h3>Criteriumgericht gesprek (week ${LAATSTE})</h3></div><p>${T.gesprek}</p>
+    h += `<div class="kaart accent"><div class="kop"><span class="ico">🗣️</span><h3>Criteriumgericht gesprek (${Z?'op afspraak, na controlepunt '+Z.controlepunten.length:'week '+LAATSTE})</h3></div><p>${T.gesprek}</p>
       <h4>Voorbeeldvragen om je op voor te bereiden</h4><ul>${T.vragen.map(v=>`<li>${v}</li>`).join('')}</ul></div>
       <div class="kaart vlak"><b>Normering.</b> ${T.norm}</div>`;
     $in.innerHTML = h;
@@ -418,7 +459,7 @@ function startKeuzedeel(){
     let t = `# Logboek ${KD.code.toUpperCase()} – ${KD.titel}\n\nBeroep/opleiding: ${p.beroep||'-'} (${p.doelgroep?DOELGROEPEN[p.doelgroep].naam:'-'})\nGeëxporteerd: ${new Date().toLocaleString('nl-NL')}\nZelfstudie afgevinkt: ${urenGedaan()} van ${urenTotaal()} uur\n\n`;
     KD.weken.forEach(w=>{
       const delen = [];
-      if(st.t[w.nr+'.stelling']) delen.push(`**Stelling** (${w.contact.stelling}): ${st.t[w.nr+'.stelling']}`);
+      if(st.t[w.nr+'.stelling']) delen.push(`**Stelling** (${w.contact.stelling}): ${st.t[w.nr+'.stelling']}` + (st.t[w.nr+'.stellingwaarom'] ? `\n${st.t[w.nr+'.stellingwaarom']}` : ''));
       Object.keys(st.t).filter(k=>k.startsWith(w.nr+'.') && k.endsWith('.log')).forEach(k=>delen.push('**Oefening** '+st.t[k]));
       (w.opdrachten||[]).forEach(o=>{ const v = st.t[w.nr+'.'+o.id]; if(v) delen.push(`**${o.titel}**${st.af[w.nr+'.'+o.id]?' ✅':''}\n${v}`); });
       if(st.quiz[w.nr]!=null) delen.push(`**Check**: ${st.quiz[w.nr]}/${w.quiz.length}`);
