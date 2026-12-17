@@ -445,7 +445,7 @@ ${ROUTES}
   {v:'Hoe weet je of een aanpassing helpt?',o:['Een paar vragen stellen en kijken of het goed voelt','Meten met een vaste vragenset, vóór en na de aanpassing','Het model zelf vragen of de nieuwe versie beter is','Gebruikers na een maand vragen of ze tevreden zijn'],g:1}],
  reflectie:'Welke trede van de ladder past bij jouw oplossing, en hoe weet je dat?'},
 
-{nr:11, fase:'Samenstellen', titel:'Koppelingen, veiligheid en vastleggen', dossier:'W1 · afronden', urenLeren:3,
+{nr:11, fase:'Samenstellen', titel:'Koppelingen, veiligheid en BP1 afronden', dossier:'W1 · afronden · BP1', urenLeren:3,
  doelen:['de risico\'s van koppelingen en agents kennen (prompt injection, datalekken, te veel rechten)','veiligheidsmaatregelen in je oplossing bouwen','BP1 afronden: oplossing, script/instellingen en configuratie nauwkeurig vastleggen'],
  contact:{tijdlijn:T('een beveiligingsincident met een AI-agent','Aanvalsvormen: prompt injection (direct en indirect), jailbreaks, datalekken via kennis, te veel rechten. Maatregelen: least privilege, bevestigingsstappen, invoer filteren, instructies beschermen, logging. Vastleggen: wat moet er in je BP1-dossier?','Injectie-oefening + veiligheidsmaatregelen toevoegen + BP1 afronden','Wie is aansprakelijk als een agent een fout maakt?'),
    stelling:'Een AI-agent moet je behandelen als een nieuwe medewerker: eerst weinig rechten, later meer.',
@@ -598,7 +598,7 @@ ${ROUTES}
   {v:'Wat als je oplossing niet aan alle eisen voldoet?',o:['Dan is je beroepsproduct onvoldoende en moet je opnieuw beginnen','Dat is ook een uitkomst: je advies beschrijft wat nodig is','De eisen achteraf aanpassen zodat de oplossing wel voldoet','De eisen waaraan hij niet voldoet weglaten uit je verslag'],g:1}],
  reflectie:'Welke verbetering had het grootste effect? Had je dat verwacht?'},
 
-{nr:16, fase:'Evalueren', titel:'Documenteren en adviseren', dossier:'W2 · vastleggen en adviseren', urenLeren:2,
+{nr:16, fase:'Evalueren', titel:'Documenteren, adviseren en BP2 afronden', dossier:'W2 · vastleggen en adviseren · BP2', urenLeren:2,
  doelen:['de verbeterde oplossing nauwkeurig vastleggen in een model card','een advies schrijven over verdere ontwikkeling en inzet','BP2 afronden'],
  contact:{tijdlijn:T('transparantie-eisen voor AI (model cards, AI Act-documentatie)','Model card: wat, voor wie, hoe gebouwd, hoe getest, beperkingen, risico\'s, onderhoud. Een advies schrijven: conclusie → onderbouwing → voorwaarden → vervolgstappen. Mondeling adviseren.','Model card + advies schrijven, peerreview','Zou jij je eigen oplossing in gebruik nemen?'),
    stelling:'Een AI-oplossing zonder documentatie mag niet gebruikt worden.',
